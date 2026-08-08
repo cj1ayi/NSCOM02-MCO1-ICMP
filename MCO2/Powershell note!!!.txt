@@ -1,0 +1,9 @@
+For Windows: 
+
+Please run these elevated firewall commands first to cover ICMP types 3 and 11!!! Otherwise your Windows Firewall will ship with a default inbound-allow rule only for ICMP Echo Reply (type 0). Traceroute relies on ICMP types 11 and 13. Without explicit firewall rules, Windows will discard every intermediate router's reply.
+
+These commands add custom inbound rules explicitly allowing types 3 and 11 through. 
+
+netsh advfirewall firewall add rule name="ICMP Time Exceeded" protocol=icmpv4:11,any dir=in action=allow
+
+netsh advfirewall firewall add rule name="ICMP Dest Unreachable" protocol=icmpv4:3,any dir=in action=allow
